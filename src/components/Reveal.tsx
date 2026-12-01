@@ -18,11 +18,6 @@ export function Reveal({ children, index = 0, as: Tag = "div", className = "" }:
     const element = ref.current;
     if (!element) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      element.classList.add("is-revealed");
-      return;
-    }
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

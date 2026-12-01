@@ -31,3 +31,9 @@ next-env.d.ts
 
 # Editor/tooling scratch files
 *.tmp.*
+
+# Generated intermediates (rebuilt by the scripts)
+scripts/scene/
+scripts/.capture-tmp/
+scripts/.caption-tmp/
+scripts/capture-top.log.json

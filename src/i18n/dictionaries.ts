@@ -1,88 +1,12 @@
 import type { Locale } from "./config";
 
-export type Dictionary = {
+const ja = {
   nav: {
-    home: string;
-    about: string;
-    works: string;
-    contact: string;
-    openMenu: string;
-    closeMenu: string;
-    primaryNav: string;
-    language: string;
-    skipToContent: string;
-    toLight: string;
-    toDark: string;
-  };
-  home: {
-    role: string;
-    viewWorks: string;
-    scrollHint: string;
-  };
-  about: {
-    /** Used for the <title> tag, so it is prose rather than a nav label. */
-    pageTitle: string;
-    eyebrowSkills: string;
-    eyebrowProcess: string;
-    eyebrowExperience: string;
-    portraitAlt: string;
-    ctaButton: string;
-  };
-  works: {
-    title: string;
-    all: string;
-    filterLabel: string;
-    empty: string;
-    view: string;
-    viewRing: string;
-    viewCards: string;
-    open: string;
-    back: string;
-    information: string;
-    client: string;
-    role: string;
-    year: string;
-    stack: string;
-    liveSite: string;
-    noImages: string;
-  };
-  contact: {
-    title: string;
-    intro: string;
-    name: string;
-    company: string;
-    email: string;
-    budget: string;
-    projectType: string;
-    deadline: string;
-    message: string;
-    required: string;
-    optional: string;
-    select: string;
-    consent: string;
-    privacyLink: string;
-    submit: string;
-    sending: string;
-    successTitle: string;
-    successBody: string;
-    errorGeneric: string;
-    directEmail: string;
-    channelsTitle: string;
-    channelsNote: string;
-  };
-  notFound: {
-    title: string;
-    message: string;
-    goHome: string;
-    goWorks: string;
-  };
-};
-
-const ja: Dictionary = {
-  nav: {
-    home: "ホーム",
-    about: "プロフィール",
-    works: "開発実績",
+    services: "サービス",
+    works: "実績",
+    process: "進め方",
+    skills: "スキル",
+    career: "経歴",
     contact: "お問い合わせ",
     openMenu: "メニューを開く",
     closeMenu: "メニューを閉じる",
@@ -91,42 +15,75 @@ const ja: Dictionary = {
     skipToContent: "本文へスキップ",
     toLight: "ライトモードに切り替える",
     toDark: "ダークモードに切り替える",
+    status: "受付中",
   },
-  home: {
-    role: "ソフトウェアエンジニア / フルスタック開発",
-    viewWorks: "開発実績を見る",
-    scrollHint: "スクロールまたはドラッグで回転します",
+  hero: {
+    rev: "PROFILE — REV. 2026.11",
+    titleBefore: "フルスタックエンジニアの",
+    titleAfter: "です。",
+    ctaServices: "サービスと料金を見る",
+    ctaContact: "相談する",
+    ctaWorks: "実績を見る",
+    visualAlt: "Webサービス・システム開発のイメージ",
   },
-  about: {
-    pageTitle: "プロフィール",
-    eyebrowSkills: "技術スタック",
-    eyebrowProcess: "開発の進め方",
-    eyebrowExperience: "経歴",
-    portraitAlt: "ポートレート写真",
-    ctaButton: "お問い合わせ",
+  services: {
+    eyebrow: "SERVICES",
+    title: "サービスと料金。",
+    lead: "ホームページ制作からAIの業務活用、業務システム、セキュリティ診断まで、21のサービスをご用意しています。料金・納期・使う技術を、すべて先にお見せします。",
+    all: "すべて",
+    filterLabel: "サービスの種類で絞り込む",
+    from: "〜",
+    delivery: "納期",
+    more: "詳しく見る",
   },
   works: {
-    title: "開発実績",
+    eyebrow: "WORKS",
+    title: "制作実績。",
+    lead: "これまでに携わったWebサイト・サービスを業種別にまとめました。カードを押すと実際のサイトが開きます。",
+    systemsTitle: "システム開発の実績",
+    systemsLead: "受託開発の現場で、設計から実装・運用まで担当したシステムです。",
+    sitesTitle: "業種別のサイト制作実績",
     all: "すべて",
-    filterLabel: "カテゴリーで絞り込む",
-    empty: "このカテゴリーの実績はまだありません。",
-    view: "表示切替",
-    viewRing: "リング",
-    viewCards: "カード",
-    open: "詳しく見る",
-    back: "一覧に戻る",
+    systems: "システム開発",
+    filterLabel: "業種で絞り込む",
+    search: "サイト名・URLで検索",
+    showMore: "もっと見る",
+    viewAll: "すべての実績を見る",
+    visit: "サイトを見る",
+    detail: "詳しく見る",
+    count: "件",
+    empty: "該当する実績がありません。",
+    noImage: "画像を準備中",
+    back: "実績一覧に戻る",
     information: "プロジェクト情報",
     client: "クライアント",
     role: "担当範囲",
     year: "実施年",
     stack: "使用技術",
-    liveSite: "サイトを見る",
-    noImages: "画像は準備中です。",
+  },
+  process: {
+    eyebrow: "HOW I WORK",
+    title: "最初の相談から公開のあとまで、\n「思っていたのと違う」を作りません。",
+    lead: "大きな案件でも小さな案件でも、この4つの進め方は変えません。",
+    flowTitle: "開発の流れ",
+  },
+  skills: {
+    eyebrow: "SKILLS",
+    title: "使える道具。",
+    lead: "どんな仕事で使うかで分けています。",
+  },
+  career: {
+    eyebrow: "CAREER",
+    title: "これまでの歩み。",
+    experience: "EXPERIENCE",
+    now: "直近",
   },
   contact: {
-    title: "お問い合わせ",
-    intro:
-      "開発のご依頼、お見積もり、技術的なご相談など、お気軽にお問い合わせください。要件が固まっていない段階のご相談も歓迎です。内容を確認のうえ、通常2〜3営業日以内にご返信いたします。",
+    eyebrow: "CONTACT",
+    title: "作りたいものがあれば、\nまずは気軽にご相談ください。",
+    lead: "何を作りたいかを教えていただければ、最初の形に本当に必要なもの、かかる期間と費用を、正直にお返事します。要件が固まっていない段階のご相談も歓迎です。",
+    channelsTitle: "チャット・メールで相談",
+    formTitle: "フォームで相談",
     name: "お名前",
     company: "会社名・団体名",
     email: "メールアドレス",
@@ -145,24 +102,57 @@ const ja: Dictionary = {
     successBody: "お問い合わせを受け付けました。2〜3営業日以内にご返信いたします。",
     errorGeneric: "送信に失敗しました。時間をおいて再度お試しください。",
     directEmail: "メールで直接ご連絡いただいても構いません。",
-    channelsTitle: "チャットでのご連絡",
-    channelsNote: "フォームよりも、普段お使いのツールのほうが早い場合はこちらから。",
+    scanQr: "QRコードを読み取るか、カードを押してください",
+    infoName: "NAME",
+    infoRole: "ROLE",
+    infoBased: "BASED IN",
+    infoWorks: "WORKS",
+    infoStatus: "STATUS",
+    worksValue: "フルリモート、国内・海外",
+    statusValue: "新しいご依頼を受付中",
+  },
+  service: {
+    breadcrumbServices: "サービス",
+    price: "料金",
+    delivery: "納期",
+    pains: "こんなお悩みはありませんか",
+    reasons: "私にお任せいただく理由",
+    compare: "プランの比較",
+    options: "オプション",
+    process: "進め方",
+    stack: "使う技術",
+    notes: "納品後のサポートとご注意",
+    faq: "よくあるご質問",
+    related: "関連するサービス",
+    plansTitle: "プラン",
+    recommended: "おすすめ",
+    consult: "このプランで相談する",
+    consultGeneric: "まずは相談する",
+    deliveryShort: "納期",
+    included: "含まれるもの",
+  },
+  footer: {
+    privacy: "プライバシーポリシー",
+    top: "ページの先頭へ",
   },
   notFound: {
     title: "ページが見つかりませんでした",
-    message:
-      "お探しのページは移動または削除された可能性があります。URLをご確認いただくか、下のリンクからお戻りください。",
+    message: "お探しのページは移動または削除された可能性があります。URLをご確認いただくか、下のリンクからお戻りください。",
     goHome: "ホームへ戻る",
-    goWorks: "開発実績を見る",
+    goWorks: "実績を見る",
   },
 };
 
+export type Dictionary = typeof ja;
+
 const en: Dictionary = {
   nav: {
-    home: "HOME",
-    about: "ABOUT",
-    works: "WORKS",
-    contact: "CONTACT",
+    services: "Services",
+    works: "Works",
+    process: "Process",
+    skills: "Skills",
+    career: "Career",
+    contact: "Contact",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     primaryNav: "Primary navigation",
@@ -170,42 +160,75 @@ const en: Dictionary = {
     skipToContent: "Skip to content",
     toLight: "Switch to light mode",
     toDark: "Switch to dark mode",
+    status: "Available",
   },
-  home: {
-    role: "Software Engineer / Full-Stack Developer",
-    viewWorks: "View Works",
-    scrollHint: "Scroll or drag to rotate",
+  hero: {
+    rev: "PROFILE — REV. 2026.11",
+    titleBefore: "Full-stack engineer — ",
+    titleAfter: "",
+    ctaServices: "Services & pricing",
+    ctaContact: "Get in touch",
+    ctaWorks: "See works",
+    visualAlt: "Web service and system development",
   },
-  about: {
-    pageTitle: "About",
-    eyebrowSkills: "Tech Stack",
-    eyebrowProcess: "Process",
-    eyebrowExperience: "Experience",
-    portraitAlt: "Portrait photograph",
-    ctaButton: "Get in touch",
+  services: {
+    eyebrow: "SERVICES",
+    title: "Services, with prices and timelines up front.",
+    lead: "Twenty-one packages, from a one-page site to AI systems, business systems and security checks. Each one shows what every plan includes, what it costs, how long it takes and the full tech stack.",
+    all: "All",
+    filterLabel: "Filter services by type",
+    from: "+",
+    delivery: "Delivery",
+    more: "Details",
   },
   works: {
-    title: "Works",
+    eyebrow: "WORKS",
+    title: "Selected work.",
+    lead: "Websites and services I've worked on, grouped by industry. Open a card to visit the live site.",
+    systemsTitle: "System development",
+    systemsLead: "Systems I designed, built and ran on agency projects.",
+    sitesTitle: "Sites by industry",
     all: "All",
-    filterLabel: "Filter by category",
-    empty: "No projects in this category yet.",
-    view: "View",
-    viewRing: "Ring",
-    viewCards: "Cards",
-    open: "View project",
+    systems: "Systems",
+    filterLabel: "Filter by industry",
+    search: "Search by name or URL",
+    showMore: "Show more",
+    viewAll: "See all work",
+    visit: "Visit site",
+    detail: "View project",
+    count: "",
+    empty: "Nothing matches that yet.",
+    noImage: "Image coming soon",
     back: "Back to works",
     information: "Information",
     client: "Client",
     role: "Role",
     year: "Year",
     stack: "Stack",
-    liveSite: "Visit site",
-    noImages: "Images coming soon.",
+  },
+  process: {
+    eyebrow: "HOW I WORK",
+    title: "No surprises, from the first conversation to after launch.",
+    lead: "The same four habits on every project, large or small.",
+    flowTitle: "How a project runs",
+  },
+  skills: {
+    eyebrow: "SKILLS",
+    title: "The toolbox.",
+    lead: "Grouped by the kind of work they're used for.",
+  },
+  career: {
+    eyebrow: "CAREER",
+    title: "How I got here.",
+    experience: "EXPERIENCE",
+    now: "Latest",
   },
   contact: {
-    title: "Contact",
-    intro:
-      "For project enquiries, estimates or a quick question — please get in touch. I usually reply within 2–3 business days.",
+    eyebrow: "CONTACT",
+    title: "Got something to build?\nLet's talk.",
+    lead: "Tell me what you want to make and I'll reply honestly with what the first version really needs, how long it takes and what it costs. Early conversations, before the spec is settled, are welcome.",
+    channelsTitle: "Chat or email",
+    formTitle: "Send a message",
     name: "Name",
     company: "Company / Brand",
     email: "Email",
@@ -224,13 +247,42 @@ const en: Dictionary = {
     successBody: "Your message has been received. I'll get back to you within 2–3 business days.",
     errorGeneric: "Something went wrong. Please try again in a moment.",
     directEmail: "You're welcome to email me directly instead.",
-    channelsTitle: "Chat instead",
-    channelsNote: "If a tool you already use is quicker than a form, reach me here.",
+    scanQr: "Scan the QR code or tap the card",
+    infoName: "NAME",
+    infoRole: "ROLE",
+    infoBased: "BASED IN",
+    infoWorks: "WORKS",
+    infoStatus: "STATUS",
+    worksValue: "Fully remote, Japan and abroad",
+    statusValue: "Taking new projects",
+  },
+  service: {
+    breadcrumbServices: "Services",
+    price: "Price",
+    delivery: "Delivery",
+    pains: "Does this sound familiar?",
+    reasons: "Why work with me",
+    compare: "Compare the plans",
+    options: "Options",
+    process: "How the work goes",
+    stack: "Tech stack",
+    notes: "Support and terms",
+    faq: "Questions",
+    related: "Related services",
+    plansTitle: "Plans",
+    recommended: "Recommended",
+    consult: "Ask about this plan",
+    consultGeneric: "Get in touch",
+    deliveryShort: "Delivery",
+    included: "Included",
+  },
+  footer: {
+    privacy: "Privacy Policy",
+    top: "Back to top",
   },
   notFound: {
     title: "This page could not be found",
-    message:
-      "The page you are looking for may have been moved or removed. Check the URL, or head back using the links below.",
+    message: "The page you are looking for may have been moved or removed. Check the URL, or head back using the links below.",
     goHome: "Go home",
     goWorks: "See works",
   },

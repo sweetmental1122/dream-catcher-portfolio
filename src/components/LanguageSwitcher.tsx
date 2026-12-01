@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/i18n/config";
 import { LOCALES, LOCALE_HREFLANG, LOCALE_LABELS, isLocale } from "@/i18n/config";
+import { Icon } from "./Icon";
 
 type Props = {
   locale: Locale;
@@ -21,26 +22,20 @@ function swapLocale(pathname: string, next: Locale): string {
   return `/${segments.join("/")}`;
 }
 
+/** A single pill that flips to the other language (two locales only). */
 export function LanguageSwitcher({ locale, label }: Props) {
   const pathname = usePathname();
+  const next = LOCALES.find((code) => code !== locale) ?? locale;
 
   return (
-    <nav className="lang" aria-label={label}>
-      {LOCALES.map((code) => {
-        const active = code === locale;
-        return (
-          <Link
-            key={code}
-            href={swapLocale(pathname, code)}
-            className={active ? "is-active" : undefined}
-            hrefLang={LOCALE_HREFLANG[code]}
-            lang={LOCALE_HREFLANG[code]}
-            aria-current={active ? "true" : undefined}
-          >
-            {LOCALE_LABELS[code]}
-          </Link>
-        );
-      })}
-    </nav>
+    <Link
+      className="lang-pill"
+      href={swapLocale(pathname, next)}
+      hrefLang={LOCALE_HREFLANG[next]}
+      aria-label={`${label}: ${LOCALE_LABELS[next]}`}
+    >
+      <Icon name="globe" size={14} />
+      <span>{LOCALE_LABELS[locale]}</span>
+    </Link>
   );
 }

@@ -1,0 +1,30 @@
+# 撮影はできても、トップ画面として使えないもの（メンテナンス中・閉店・ログイン画面・読み込み中など）。
+# ここに書いた slug は `npm run site-cards` で人物入りの代替画像になります。
+school-kawa-sui-com
+toua-edu-com
+kobe-yl-jp
+music-ac-jp-dance
+anjokosei-jp-nurse
+tokyu-renewal-co-jp-design
+asakusa-kokono-com
+e-hakama-com
+yaohiko-co-jp-isshoumochi
+kikumasamune-co-jp-products-kaho
+mall-ajinomoto-co-jp
+nyle-co-jp
+interlink-or-jp
+systems-nakashima-co-jp
+ec-neo-com
+vsm-sourcenext-com
+sekisui-co-jp
+sen-n-com
+nzl-mizuno-com
+shop-grapee-jp
+otonastyle-com
+store-00301-com
+shop-museum-az-com
+lumashop-net
+oikura-jp-offer-form
+treedefi-com
+moovie-farmers-s-co-jp
+rafuna-jp

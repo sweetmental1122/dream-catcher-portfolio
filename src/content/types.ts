@@ -20,22 +20,21 @@ export function paragraphs(value: LocalizedParagraphs, locale: Locale): string[]
 
 /** An alternative way to reach you, offered beside the contact form. */
 export type ContactChannel = {
-  key: string;
+  key: "line" | "chatwork" | "email";
   label: Localized;
   /** Shown under the label — the handle or a short instruction. */
   detail: string;
   url: string;
-  /** Path to a QR SVG. Rendered instead of the arrow when present. */
+  /** Path to a QR SVG, shown on the card when present. */
   qr?: string;
   /** Brand tint for the card's accent, any CSS colour. */
   accent: string;
 };
 
 export type SiteConfig = {
-  /** Shown in the marquee logo, the header and metadata. */
+  /** Shown in the header, the footer and metadata. */
   name: string;
-  /** Optional wordmark image. Falls back to `name` as text when unset. */
-  logo?: { src: string; width: number; height: number };
+  avatar: string;
   channels: ContactChannel[];
   /** Short tagline appended to the page title. */
   tagline: Localized;
@@ -48,44 +47,43 @@ export type SiteConfig = {
   ogImage: string;
   jobTitle: string;
   social: { label: string; href: string }[];
-  /** Images that orbit the home page sphere. */
-  homeImages: { src: string; width: number; height: number }[];
 };
 
 export type ExperienceEntry = {
   period: Localized;
   title: Localized;
+  org: Localized;
   body: Localized;
+  current?: boolean;
 };
 
-/** A titled list rendered in the two columns under the intro. */
+/** A titled list rendered beside the career timeline. */
 export type CredentialGroup = {
   title: Localized;
   items: Localized[];
 };
 
-export type Skill = {
-  /** Two or three character monogram shown in the tile. */
-  code: string;
-  name: string;
+export type SkillGroup = {
+  key: string;
+  title: Localized;
+  sub: Localized;
+  skills: string[];
 };
 
-/** Skills are grouped so a client can scan by layer rather than one long grid. */
-export type SkillGroup = {
-  title: Localized;
-  skills: Skill[];
-};
+export type Stat = { value: string; unit: Localized; label: Localized };
 
 export type Profile = {
-  portrait: string;
-  headline: { lead: Localized; main: Localized };
-  catchphrase: Localized;
+  role: Localized;
+  eyebrow: Localized;
+  heroBio: Localized;
+  chips: Localized[];
+  stats: Stat[];
   intro: LocalizedParagraphs;
   credentials: CredentialGroup[];
   experience: ExperienceEntry[];
   skillGroups: SkillGroup[];
+  principles: { title: Localized; body: Localized }[];
   process: Localized[];
-  cta: { heading: Localized; body: Localized };
 };
 
 export type ProjectImage = {
@@ -93,7 +91,6 @@ export type ProjectImage = {
   alt: Localized;
   width: number;
   height: number;
-  /** Set to true to render a <video> instead of an <img>. */
   video?: boolean;
 };
 
@@ -106,11 +103,6 @@ export type Project = {
   description: LocalizedParagraphs;
   thumbnail: { src: string; width: number; height: number };
   images: ProjectImage[];
-  /**
-   * Optional on purpose. The detail page omits any field left out rather than
-   * printing a placeholder, so an entry can go live with only what is known
-   * and gain its period, scope and stack once you fill them in.
-   */
   meta: {
     client?: Localized;
     role?: Localized;
@@ -118,7 +110,6 @@ export type Project = {
     stack?: string[];
   };
   liveUrl?: string;
-  /** Lower numbers appear first in the ring. */
   order: number;
 };
 

@@ -2,56 +2,34 @@ import type { ReactNode } from "react";
 import { site } from "@/content/site";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { AmbientBackground } from "./AmbientBackground";
-import { CustomCursor } from "./CustomCursor";
-import { LanguageSwitcher } from "./LanguageSwitcher";
+import { Motion, Splash } from "./Motion";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
-export type PageKind =
-  | "home"
-  | "about"
-  | "works"
-  | "project"
-  | "contact"
-  | "privacy"
-  | "error";
-
 type Props = {
   locale: Locale;
-  page: PageKind;
   children: ReactNode;
+  /** Pages without a dark hero start the header in its glass state. */
+  solidHeader?: boolean;
 };
 
-/**
- * Chrome shared by every page. Rendered per page rather than in the layout so
- * `data-page` and the marquee variant are decided on the server.
- */
-export function Shell({ locale, page, children }: Props) {
+/** Page frame: the sky backdrop, the header, the page, the footer. */
+export function Shell({ locale, children, solidHeader = false }: Props) {
   const dict = getDictionary(locale);
-  const rotational = page === "home";
-
   return (
-    <div className="shell" data-page={page}>
-      <a className="skip-link" href="#main-content">
-        {dict.nav.skipToContent}
-      </a>
-
-      <SiteHeader
-        locale={locale}
-        dict={dict}
-        siteName={site.name}
-        marqueeLogo={page === "home"}
-      />
-
-      <main className="main" id="main-content" tabIndex={-1}>
-        {children}
-      </main>
-
-      <SiteFooter siteName={site.name} />
-      <LanguageSwitcher locale={locale} label={dict.nav.language} />
-      <AmbientBackground showOrbit={page === "error"} />
-      <CustomCursor rotational={rotational} />
+    <div className={`page${solidHeader ? " page--solid" : ""}`}>
+      <Splash name={site.name} />
+      <Motion />
+      <div className="sky" aria-hidden="true">
+        <span className="sky__cloud sky__cloud--1" />
+        <span className="sky__cloud sky__cloud--2" />
+        <span className="sky__cloud sky__cloud--3" />
+        <span className="sky__cloud sky__cloud--4" />
+        <span className="sky__cloud sky__cloud--5" />
+      </div>
+      <SiteHeader locale={locale} nav={dict.nav} name={site.name} avatar={site.avatar} />
+      <main id="main">{children}</main>
+      <SiteFooter locale={locale} />
     </div>
   );
 }

@@ -13,6 +13,7 @@ const UNPREFIXED_ROUTES = [
   "/about",
   "/works",
   "/works/:slug",
+  "/services/:slug",
   "/contact",
   "/privacy",
 ];

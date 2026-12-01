@@ -2,30 +2,40 @@ import type { Profile } from "./types";
 
 /**
  * ─────────────────────────────────────────────────────────────
- *  The ABOUT page reads entirely from this object.
- *  Every visible string has a `ja` and an `en` form, so switching
- *  language changes the whole page, not just part of it.
+ *  Everything about you on the home page reads from this object:
+ *  the hero, the stats row, the career timeline and the skills.
+ *  Every visible string has a `ja` and an `en` form.
  * ─────────────────────────────────────────────────────────────
  */
 export const profile: Profile = {
-  portrait: "/images/about/portrait.jpg",
+  role: { ja: "フルスタックエンジニア", en: "Full-Stack Engineer" },
 
-  // Rendered as a two-line display heading: `lead` small, `main` large.
-  headline: {
-    lead: {
-      ja: "システムは、作った後のほうが長い。",
-      en: "A system's life is mostly what comes after release.",
-    },
-    main: {
-      ja: "だから、続く設計を。",
-      en: "So I build for what comes after.",
-    },
+  eyebrow: {
+    ja: "FULL-STACK ENGINEER · JAPAN / SINGAPORE",
+    en: "FULL-STACK ENGINEER · JAPAN / SINGAPORE",
   },
 
-  catchphrase: {
-    ja: "10年後に読んでも分かるコードと、変更に強い設計を。",
-    en: "Code that still reads clearly in ten years, and designs that survive change.",
+  heroBio: {
+    ja: "2019年から、シンガポールと日本の受託開発の現場でWebシステム・業務システム・モバイルアプリを作ってきました。設計から公開まで一人で通し、公開したあとも責任を持ってお付き合いします。",
+    en: "Since 2019 I've built web systems, business systems and mobile apps at software agencies in Singapore and Japan. I take projects from design to launch myself, and stay with them after they go live.",
   },
+
+  chips: [
+    { ja: "実務7年", en: "7 years in practice" },
+    { ja: "Java / Go / Python / Node.js", en: "Java / Go / Python / Node.js" },
+    { ja: "React / Vue.js / React Native", en: "React / Vue.js / React Native" },
+    { ja: "AWS / Docker", en: "AWS / Docker" },
+    { ja: "フルリモート対応", en: "Fully remote" },
+  ],
+
+  /** `{works}` and `{categories}` are filled in from the works list at render time. */
+  stats: [
+    { value: "7", unit: { ja: "年", en: "yrs" }, label: { ja: "2019年から、受託開発ひとすじ", en: "of agency development, since 2019" } },
+    { value: "2", unit: { ja: "か国", en: "countries" }, label: { ja: "シンガポールと日本で開発", en: "Singapore and Japan" } },
+    { value: "{works}", unit: { ja: "件", en: "sites" }, label: { ja: "{categories}業種の制作実績", en: "of work across {categories} industries" } },
+    { value: "21", unit: { ja: "種", en: "services" }, label: { ja: "料金と納期を明示したメニュー", en: "with prices and timelines up front" } },
+    { value: "100", unit: { ja: "%", en: "%" }, label: { ja: "フルリモートで対応", en: "remote-ready" } },
+  ],
 
   intro: {
     ja: [
@@ -72,33 +82,28 @@ export const profile: Profile = {
 
   experience: [
     {
-      period: { ja: "2025年10月 〜 2026年5月", en: "Oct 2025 — May 2026" },
-      title: {
-        ja: "株式会社オヤテック / フルスタックエンジニア（業務委託・フルリモート）",
-        en: "Oyatech Inc. — Full-Stack Engineer (contract, fully remote)",
-      },
+      period: { ja: "2025.10 — 2026.05", en: "Oct 2025 — May 2026" },
+      title: { ja: "フルスタックエンジニア", en: "Full-Stack Engineer" },
+      org: { ja: "Rosso株式会社 · 業務委託・フルリモート", en: "Rosso Inc. · Contract · Fully remote" },
       body: {
         ja: "中小企業向けの案件進捗・売上・顧客情報を一元管理するWebシステムをフルスクラッチで新規構築。Java (Spring Boot) で認証・権限管理・案件データのREST APIを設計・実装し、React / TypeScript でカレンダー形式のスケジュール画面とカンバンボードUIを担当しました。フルスタックエンジニア2名と機能単位で分担し、Gitのブランチ運用を事前に合意することで遠隔開発でのコンフリクトを回避。AWS (EC2 / RDS) へのDockerデプロイ手順を標準化し、予定通りの納期でローンチしました。",
         en: "Built, from scratch, a system that unifies project progress, revenue and customer data for a small-business client. Designed and implemented the authentication, permissions and project-data REST APIs in Java (Spring Boot), and built the calendar schedule view and kanban board UI in React and TypeScript. Work was split by feature across three full-stack engineers; agreeing Git branching rules up front kept a fully remote team clear of conflicts. Standardised Docker deployment to AWS (EC2 / RDS) and shipped on the planned date.",
       },
+      current: true,
     },
     {
-      period: { ja: "2019年9月 〜 2024年12月", en: "Sep 2019 — Dec 2024" },
-      title: {
-        ja: "株式会社Codigo（シンガポール）/ ソフトウェアエンジニア（正社員）",
-        en: "Codigo Pte. Ltd. (Singapore) — Software Engineer (full-time)",
-      },
+      period: { ja: "2019.09 — 2024.12", en: "Sep 2019 — Dec 2024" },
+      title: { ja: "ソフトウェアエンジニア", en: "Software Engineer" },
+      org: { ja: "Codigo Pte. Ltd.（シンガポール）· 正社員", en: "Codigo Pte. Ltd. (Singapore) · Full-time" },
       body: {
         ja: "多業界向けのWebシステム・モバイルアプリの受託開発に従事。不動産向けのAI画像解析基盤 (Python / FastAPI)、決済処理API (Go)、医療機関向け予約アプリ (React Native / NestJS)、アパレルECのNuxt.jsリプレイス、物流の配送ステータス管理API (Spring Boot) と、バックエンドからフロントエンド・モバイルまで横断して担当しました。",
         en: "Delivered client web systems and mobile apps across many sectors: an AI image-analysis pipeline for real estate (Python / FastAPI), a payments processing API (Go), a patient booking app for clinics (React Native / NestJS), a Nuxt.js replatform of an apparel storefront, and delivery-status APIs for logistics (Spring Boot) — spanning backend, front-end and mobile.",
       },
     },
     {
-      period: { ja: "2015年9月 〜 2019年8月", en: "Sep 2015 — Aug 2019" },
-      title: {
-        ja: "シンガポール工科大学 (SIT) / コンピュータサイエンス学士",
-        en: "Singapore Institute of Technology (SIT) — BSc Computer Science",
-      },
+      period: { ja: "2015.09 — 2019.08", en: "Sep 2015 — Aug 2019" },
+      title: { ja: "コンピュータサイエンス学士", en: "BSc Computer Science" },
+      org: { ja: "シンガポール工科大学 (SIT)", en: "Singapore Institute of Technology (SIT)" },
       body: {
         ja: "コンピュータサイエンスを専攻し、学士号を取得。卒業後はそのままシンガポールの受託開発企業でキャリアを開始しました。",
         en: "Read Computer Science to a bachelor's degree, then started straight into agency development work in Singapore.",
@@ -106,59 +111,79 @@ export const profile: Profile = {
     },
   ],
 
-  // Product names are proper nouns and stay identical in both languages.
   skillGroups: [
     {
-      title: { ja: "バックエンド", en: "Backend" },
-      skills: [
-        { code: "Ja", name: "Java" },
-        { code: "Sb", name: "Spring Boot" },
-        { code: "Go", name: "Go" },
-        { code: "Gin", name: "Gin" },
-        { code: "Ns", name: "NestJS" },
-        { code: "Nd", name: "Node.js" },
-        { code: "Py", name: "Python" },
-        { code: "Fa", name: "FastAPI" },
-        { code: "Api", name: "REST API" },
-      ],
+      key: "front",
+      title: { ja: "フロントエンド", en: "Front end" },
+      sub: { ja: "使っていて気持ちのいい画面", en: "Interfaces people enjoy using" },
+      skills: ["TypeScript", "JavaScript", "React", "Next.js", "Vue.js", "Nuxt.js", "Gatsby", "HTML5 / CSS3", "Bootstrap"],
     },
     {
-      title: { ja: "フロントエンド / モバイル", en: "Frontend / Mobile" },
-      skills: [
-        { code: "TS", name: "TypeScript" },
-        { code: "JS", name: "JavaScript" },
-        { code: "Re", name: "React" },
-        { code: "Vu", name: "Vue.js" },
-        { code: "Nu", name: "Nuxt.js" },
-        { code: "RN", name: "React Native" },
-        { code: "H5", name: "HTML5" },
-        { code: "C3", name: "CSS3" },
-        { code: "Bs", name: "Bootstrap" },
-      ],
+      key: "back",
+      title: { ja: "バックエンド", en: "Back end" },
+      sub: { ja: "API、業務のロジック、決済", en: "APIs, business logic, payments" },
+      skills: ["Java", "Spring Boot", "Go", "Gin", "Node.js", "NestJS", "Python", "FastAPI", "Django", "PHP / Laravel", ".NET / VB.NET", "REST API", "Stripe"],
     },
     {
-      title: { ja: "AI / データ処理", en: "AI / Data" },
-      skills: [
-        { code: "Pt", name: "PyTorch" },
-        { code: "Cv", name: "OpenCV" },
-      ],
+      key: "mobile",
+      title: { ja: "スマホアプリ", en: "Mobile" },
+      sub: { ja: "一つのコードで両方のストアへ", en: "One codebase, both stores" },
+      skills: ["React Native", "Flutter", "FlutterFlow", "Firebase", "iOS", "Android"],
     },
     {
-      title: { ja: "インフラ / 共通ツール", en: "Infrastructure / Tooling" },
-      skills: [
-        { code: "AWS", name: "AWS" },
-        { code: "EC2", name: "EC2 / S3 / RDS" },
-        { code: "λ", name: "Lambda" },
-        { code: "Dk", name: "Docker" },
-        { code: "Pg", name: "PostgreSQL" },
-        { code: "My", name: "MySQL" },
-        { code: "Rd", name: "Redis" },
-        { code: "Git", name: "Git" },
-        { code: "GHA", name: "GitHub Actions" },
-        { code: "Sw", name: "Swagger" },
-        { code: "Wp", name: "WordPress" },
-        { code: "Sl", name: "Slack" },
-      ],
+      key: "cloud",
+      title: { ja: "データ・クラウド", en: "Data and cloud" },
+      sub: { ja: "データベースとインフラ", en: "Databases and infrastructure" },
+      skills: ["AWS (EC2 / S3 / RDS)", "Lambda", "Google Cloud", "PostgreSQL", "MySQL", "Redis", "Oracle", "SQL Server", "Docker", "Kubernetes", "Terraform", "Linux", "GitHub Actions"],
+    },
+    {
+      key: "cms",
+      title: { ja: "CMS・EC", en: "CMS and e-commerce" },
+      sub: { ja: "御社の中で回せるサイト", en: "Sites your team can run" },
+      skills: ["WordPress", "WooCommerce", "ACF", "Shopify", "MakeShop", "Wix", "Studio", "BASE", "ecforce", "EC-CUBE", "ヘッドレスCMS"],
+    },
+    {
+      key: "ai",
+      title: { ja: "AI・自動化", en: "AI and automation" },
+      sub: { ja: "手作業を減らす", en: "Less manual work" },
+      skills: ["PyTorch", "OpenCV", "RAG（出典つきAI検索）", "AIエージェント", "n8n", "LINE Messaging API", "Google Apps Script", "kintone", "Zapier / Make", "Excel VBA", "スクレイピング"],
+    },
+    {
+      key: "design",
+      title: { ja: "デザイン・ツール", en: "Design and tools" },
+      sub: { ja: "ワイヤーフレームから運用まで", en: "From wireframe to day-to-day work" },
+      skills: ["Figma", "Illustrator", "Photoshop", "UIデザイン", "Git", "Swagger", "Slack"],
+    },
+  ],
+
+  principles: [
+    {
+      title: { ja: "先に決める", en: "Agree first" },
+      body: {
+        ja: "作り始める前に、画面と機能ごとに「何をどうするか」をすり合わせます。最後に慌てないための、いちばん大事な一歩です。",
+        en: "Before any code, we agree on what each screen and feature should do. That's what keeps the end of a project calm.",
+      },
+    },
+    {
+      title: { ja: "早めに見せる", en: "See it early" },
+      body: {
+        ja: "動く画面を早めにお見せし、進み具合もこまめにご報告します。直すのが簡単なうちに、方向を決められます。",
+        en: "You see real screens early and get regular progress updates, so you can steer while changes are still cheap.",
+      },
+    },
+    {
+      title: { ja: "確認は削らない", en: "Tested, not rushed" },
+      body: {
+        ja: "何をどう試すかを最初に決め、最後の確認は削りません。変更は本番の前に、複製の環境で試します。",
+        en: "I decide up front what will be tested and how, and I don't cut those checks at the end. Changes are tried on a copy before they go live.",
+      },
+    },
+    {
+      title: { ja: "御社の手元に残す", en: "Yours to keep" },
+      body: {
+        ja: "コード、アカウント、資料は御社の手元に。触ったところの一覧もお渡しし、公開したあともお付き合いします。",
+        en: "Code, accounts and documents stay with you, with a clear list of what changed. And I stick around after launch.",
+      },
     },
   ],
 
@@ -169,15 +194,4 @@ export const profile: Profile = {
     { ja: "テスト", en: "Testing" },
     { ja: "リリース・保守", en: "Release and maintenance" },
   ],
-
-  cta: {
-    heading: {
-      ja: "まずは、お気軽にご相談ください。",
-      en: "Let's talk about your project.",
-    },
-    body: {
-      ja: "新規開発から既存システムの改修・保守まで柔軟に対応しております。要件が固まっていない段階のご相談も歓迎です。",
-      en: "From greenfield builds to maintaining what you already run. Early-stage conversations, before the spec is settled, are welcome too.",
-    },
-  },
 };

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Italiana } from "next/font/google";
+import { IBM_Plex_Mono, Noto_Sans_JP, Space_Grotesk, Yuji_Mai } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { ThemeScript } from "@/components/ThemeScript";
@@ -9,28 +9,39 @@ import { LOCALES, LOCALE_HREFLANG, LOCALE_OG, isLocale, type Locale } from "@/i1
 import "../globals.css";
 
 /**
- * The wordmark font.
- *
- * Third try. Bodoni Moda fixed the original problem — the stack opened with
- * Didot and Bodoni 72, macOS-only, so everyone else saw Georgia — but read as
- * engineered. Cormorant Garamond added a hand to it, and still read as a book.
- *
- * Italiana is a different intent altogether: a fashion-house display face,
- * unusually wide, hairline-thin, with the extreme thick-to-thin of an
- * engraved plate. It is the one that looks less like text and more like a
- * mark, which is what a wordmark over a nebula wants.
- *
- * One weight only, and it is a delicate one. Everything set in it is sized
- * and tracked deliberately in globals.css — this face collapses if treated
- * as an ordinary serif.
- *
- * Self-hosted by next/font, so no third-party request and no layout shift.
+ * Type, after the reference design: Space Grotesk for display numerals and
+ * Latin headings, Noto Sans JP for everything Japanese, IBM Plex Mono for the
+ * small spaced-out labels. All self-hosted by next/font.
  */
-const display = Italiana({
+const display = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  variable: "--font-display",
+});
+
+const body = Noto_Sans_JP({
+  subsets: ["latin"],
+  weight: ["400", "500", "700", "900"],
+  display: "swap",
+  preload: false,
+  variable: "--font-body",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  display: "swap",
+  variable: "--font-mono",
+});
+
+/** Brush script for the vertical Japanese tagline in the hero. */
+const brush = Yuji_Mai({
   subsets: ["latin"],
   weight: "400",
   display: "swap",
-  variable: "--font-display",
+  preload: false,
+  variable: "--font-brush",
 });
 
 export function generateStaticParams() {
@@ -88,8 +99,8 @@ export async function generateMetadata({
 
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ddd8f2" },
-    { media: "(prefers-color-scheme: dark)", color: "#11101b" },
+    { media: "(prefers-color-scheme: light)", color: "#3fa6f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#061430" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -109,14 +120,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   const locale: Locale = lang;
 
   return (
-    <html lang={LOCALE_HREFLANG[locale]} className={display.variable} suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"
-        />
-      </head>
+    <html lang={LOCALE_HREFLANG[locale]} className={`${display.variable} ${body.variable} ${mono.variable} ${brush.variable}`} suppressHydrationWarning>
       {/* suppressHydrationWarning on both elements: ThemeScript writes
           data-theme onto <html> before hydration, and extensions commonly
           stamp their own attributes onto <body>. */}

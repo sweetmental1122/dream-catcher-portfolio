@@ -1,30 +1,23 @@
 import type { MetadataRoute } from "next";
+import { services } from "@/content/services";
 import { siteUrl } from "@/content/site";
-import { projects } from "@/content/works";
+import { systemProjects } from "@/content/siteWorks";
 import { LOCALES } from "@/i18n/config";
-
-const STATIC_ROUTES = ["", "/about", "/works", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-
-  const pages = LOCALES.flatMap((locale) =>
-    STATIC_ROUTES.map((route) => ({
-      url: `${siteUrl}/${locale}${route}`,
+  const entry = (path: string, priority: number) =>
+    LOCALES.map((locale) => ({
+      url: `${siteUrl}/${locale}${path}`,
       lastModified,
       changeFrequency: "monthly" as const,
-      priority: route === "" ? 1 : 0.8,
-    })),
-  );
+      priority,
+    }));
 
-  const work = LOCALES.flatMap((locale) =>
-    projects.map((project) => ({
-      url: `${siteUrl}/${locale}/works/${project.slug}`,
-      lastModified,
-      changeFrequency: "yearly" as const,
-      priority: 0.6,
-    })),
-  );
-
-  return [...pages, ...work];
+  return [
+    ...entry("", 1),
+    ...entry("/works", 0.8),
+    ...services.flatMap((s) => entry(`/services/${s.slug}`, 0.8)),
+    ...systemProjects.flatMap((p) => entry(`/works/${p.slug}`, 0.6)),
+  ];
 }

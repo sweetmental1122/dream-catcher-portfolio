@@ -89,21 +89,17 @@ export const projects: Project[] = [
         "With the team fully remote, sharing progress in Slack as it happened stopped specification drift before it caused rework — the system was finished and launched on the planned date.",
       ],
     },
-    thumbnail: { src: "/images/works/project-management-system/thumb.svg", ...SHOT_SIZE },
+    thumbnail: { src: "/images/works/project-management-system/cover.webp", width: 1600, height: 900 },
     images: [
       {
-        src: "/images/works/project-management-system/01.svg",
-        alt: { ja: "カンバンボード画面", en: "Kanban board screen" },
-        ...SHOT_SIZE,
-      },
-      {
-        src: "/images/works/project-management-system/02.svg",
-        alt: { ja: "スケジュール確認画面", en: "Schedule view" },
-        ...SHOT_SIZE,
+        src: "/images/works/project-management-system/cover.webp",
+        alt: { ja: "業務効率化・案件管理システムの紹介", en: "Overview of the project management system" },
+        width: 1600,
+        height: 900,
       },
     ],
     meta: {
-      client: { ja: "株式会社オヤテック（業務委託）", en: "Oyatech Inc. (contract)" },
+      client: { ja: "Rosso株式会社（業務委託）", en: "Rosso Inc. (contract)" },
       role: {
         ja: "バックエンドAPI設計・実装 / フロントエンド実装 / デプロイ標準化",
         en: "Backend API design and build / Front-end / Deployment standardisation",
@@ -134,12 +130,13 @@ export const projects: Project[] = [
         "Pre-processing — cropping, noise removal — is handled with OpenCV, and analysis runs asynchronously through a pipeline built on AWS Lambda.",
       ],
     },
-    thumbnail: { src: "/images/works/property-image-ai-annotation/thumb.svg", ...SHOT_SIZE },
+    thumbnail: { src: "/images/works/property-image-ai-annotation/cover.webp", width: 1600, height: 900 },
     images: [
       {
-        src: "/images/works/property-image-ai-annotation/01.svg",
-        alt: { ja: "画像解析パイプラインの構成", en: "Image analysis pipeline" },
-        ...SHOT_SIZE,
+        src: "/images/works/property-image-ai-annotation/cover.webp",
+        alt: { ja: "不動産向け 物件画像 自動アノテーションシステムの紹介", en: "Overview of the property image annotation system" },
+        width: 1600,
+        height: 900,
       },
     ],
     meta: {
@@ -171,12 +168,13 @@ export const projects: Project[] = [
         "So the front-end team could work in parallel rather than waiting, I wrote and shared a detailed API specification (Swagger) early, and co-led the integration testing between the two sides.",
       ],
     },
-    thumbnail: { src: "/images/works/fintech-payment-api/thumb.svg", ...SHOT_SIZE },
+    thumbnail: { src: "/images/works/fintech-payment-api/cover.webp", width: 1600, height: 900 },
     images: [
       {
-        src: "/images/works/fintech-payment-api/01.svg",
-        alt: { ja: "API仕様ドキュメント", en: "API specification" },
-        ...SHOT_SIZE,
+        src: "/images/works/fintech-payment-api/cover.webp",
+        alt: { ja: "決済処理API基盤（FinTech）の紹介", en: "Overview of the payment API platform" },
+        width: 1600,
+        height: 900,
       },
     ],
     meta: {
@@ -210,12 +208,13 @@ export const projects: Project[] = [
         "UI feedback from the PM/designer drove repeated rounds of adjustment to how the app handles on a phone.",
       ],
     },
-    thumbnail: { src: "/images/works/clinic-booking-app/thumb.svg", ...SHOT_SIZE },
+    thumbnail: { src: "/images/works/clinic-booking-app/cover.webp", width: 1600, height: 900 },
     images: [
       {
-        src: "/images/works/clinic-booking-app/01.svg",
-        alt: { ja: "予約・チェックイン画面", en: "Booking and check-in screens" },
-        ...SHOT_SIZE,
+        src: "/images/works/clinic-booking-app/cover.webp",
+        alt: { ja: "医療機関向け 患者用ポータル・予約アプリの紹介", en: "Overview of the clinic booking app" },
+        width: 1600,
+        height: 900,
       },
     ],
     meta: {
@@ -247,12 +246,13 @@ export const projects: Project[] = [
         "I kept faithful to the designer's mocks while working through the API data shapes in detail with the existing backend engineer, so binding data to the screens stayed straightforward.",
       ],
     },
-    thumbnail: { src: "/images/works/apparel-ec-frontend/thumb.svg", ...SHOT_SIZE },
+    thumbnail: { src: "/images/works/apparel-ec-frontend/cover.webp", width: 1600, height: 900 },
     images: [
       {
-        src: "/images/works/apparel-ec-frontend/01.svg",
-        alt: { ja: "商品一覧・絞り込み画面", en: "Product listing and filters" },
-        ...SHOT_SIZE,
+        src: "/images/works/apparel-ec-frontend/cover.webp",
+        alt: { ja: "アパレルブランド ECサイトのフロントエンド刷新の紹介", en: "Overview of the apparel e-commerce front-end renewal" },
+        width: 1600,
+        height: 900,
       },
     ],
     meta: {
@@ -284,12 +284,13 @@ export const projects: Project[] = [
         "To let QA write test scenarios without guesswork, I documented the error conditions and exception behaviour up front and shared it ahead of the test phase.",
       ],
     },
-    thumbnail: { src: "/images/works/logistics-status-api/thumb.svg", ...SHOT_SIZE },
+    thumbnail: { src: "/images/works/logistics-status-api/cover.webp", width: 1600, height: 900 },
     images: [
       {
-        src: "/images/works/logistics-status-api/01.svg",
-        alt: { ja: "データモデル構成", en: "Data model" },
-        ...SHOT_SIZE,
+        src: "/images/works/logistics-status-api/cover.webp",
+        alt: { ja: "物流企業向け 在庫・配送ステータス管理APIの紹介", en: "Overview of the logistics status API" },
+        width: 1600,
+        height: 900,
       },
     ],
     meta: {
@@ -321,12 +322,13 @@ export const projects: Project[] = [
         "Aligning code style with the other new joiners and going through pull-request review is where I learned how team development actually runs.",
       ],
     },
-    thumbnail: { src: "/images/works/restaurant-ordering-ui/thumb.svg", ...SHOT_SIZE },
+    thumbnail: { src: "/images/works/restaurant-ordering-ui/cover.webp", width: 1600, height: 900 },
     images: [
       {
-        src: "/images/works/restaurant-ordering-ui/01.svg",
-        alt: { ja: "発注入力フォーム", en: "Order entry form" },
-        ...SHOT_SIZE,
+        src: "/images/works/restaurant-ordering-ui/cover.webp",
+        alt: { ja: "飲食チェーン向け 社内発注管理ツールの紹介", en: "Overview of the restaurant ordering tool" },
+        width: 1600,
+        height: 900,
       },
     ],
     meta: {

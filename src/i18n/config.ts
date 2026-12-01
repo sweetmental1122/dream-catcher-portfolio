@@ -6,7 +6,7 @@ export const DEFAULT_LOCALE: Locale = "ja";
 
 /** Short labels used by the language switcher pill. */
 export const LOCALE_LABELS: Record<Locale, string> = {
-  ja: "JP",
+  ja: "JA",
   en: "EN",
 };
 

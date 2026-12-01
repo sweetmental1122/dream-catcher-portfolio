@@ -1,0 +1,446 @@
+# 実績サイト一覧（カテゴリー別）
+# このファイルを編集して `npm run capture` を実行すると、
+# 新しいURLのトップ画面が public/images/sites/ に保存され、
+# src/content/siteWorks.generated.json が更新されます。
+#   ■ で始まる行 = カテゴリー（番号. 名前）
+#   【】で囲んだ行 = サブカテゴリー
+#   URLの後ろの （…） は補足メモ（サイトには表示しません）
+
+■ 01. 教育・学校・スクール
+https://ohka-hs.com/
+https://school.kawa-sui.com/
+https://www.isi-education.com/ja/
+https://www.kla.ac/ja/
+# 重複（/ja/ と同じページ） https://www.kla.ac/jp/
+https://jclischool.com/ （http/https どちらも可）
+https://www.sng.ac.jp/jp/
+https://toua-edu.com/
+https://www.hannan-u.ac.jp/entrance/
+https://www.jikei-hospitality.ac.jp/
+https://studyinshizuoka.jp/
+https://www.kobe-wu.ac.jp/
+https://www.kobe-wu.ac.jp/exam/
+https://kobe-yl.jp/ （推定）
+https://www.mejiro.ac.jp/univ/mejinavi2026/
+https://www.tsm.ac.jp/vtuber/
+https://www.music.ac.jp/dance/
+https://www.internetacademy.jp/
+https://garden.baika.ac.jp/
+https://www.chinzeigakuin.ed.jp/
+https://japan-design.jp/no1-design-school/
+https://www.tsbs.jp/
+https://www.islab.ca.noda.tus.ac.jp/?lang=en （大学研究室／Wix）
+https://tutorful.co.uk/ （家庭教師マッチング／英国）
+https://penmark.jp/ （大学生向け時間割アプリ）
+
+■ 02. 保育・幼児・キッズ
+https://munihoikuen.net/
+https://kidacademy-nursery.jp/
+
+■ 03. 医療・病院・クリニック
+【病院・一般クリニック】
+https://hara-hospital.jp/
+https://art-asada.jp/
+http://www.fukase.or.jp/ （※httpsは要確認、httpは稼働）
+https://r-reha.jp/
+https://ts-nakamura.com/
+https://matsumoto-seikeigeka.com/
+https://suzuki-ladies-clinic.jp/
+https://nakagawa-in.jp/
+https://ikomatomomi-sanka-clinic.com/
+https://www.ebisu-ganka.com/
+https://www.ezoe-clinic.com/
+https://anjokosei.jp/nurse/ （病院・看護師採用）
+https://www.medycle.com/ （推定）
+https://www.askdoctors.jp/ （医療相談ポータル）
+【歯科】
+https://www.mirai-shika.com/
+https://www.veritas-occ.jp/
+https://www.midorino-dc.com/
+https://www.nohara-dentalclinic.jp/
+https://oka-shika.com/
+https://oikawa-dc.net/
+https://www.hatanoshika.com/
+https://yasufuku-clinic.com/
+https://sasaki-onaka.com/ （歯科/消化器）
+https://www.higashiyama-dc.jp/
+https://www.modento.io/ （歯科向けSaaS／海外）
+【整骨院・接骨院】
+https://www.namikitown-bonesetter.com/
+https://www.toa-seikotsu.com/
+https://kumanomi-seikotu.com/recruit/ （採用）
+https://honegori-recruit.com/ （採用）
+【動物病院】
+https://aizuma-vet.com/
+【美容医療】
+https://www.s-b-c.net/slimming/machine/rinkaku-q/
+https://aclinic-beauty.com/oneday_kogao/g/
+https://a-clinic.net/face/oneday-kogao/
+https://www.lefiller.jp/lp/nagai_faceline02 （LP）
+
+■ 04. 福祉・介護
+https://rirus.jp/
+https://www.nfield.co.jp/
+
+■ 05. 採用・人材・HR
+https://taishoku.to-next.jp/
+https://cam-com.inc/recruit/
+https://careers.bizreach.co.jp/
+https://stafflife.jp/
+https://recruit.mi-6.co.jp/
+https://recruit.livesense.co.jp/
+https://recruit.lull-inc.co.jp/
+https://www.medix-inc.co.jp/graduate/
+https://redesigner.jp/freelance/
+https://www.gpol.co.jp/recruit/
+https://recruit.garage.co.jp/
+https://www.accorder.co.jp/
+https://www.care-plus.jp/staff/
+https://www.porters.jp/
+https://www.porters.jp/recruit/
+https://hamamatsu-shizuoka-kaigokyujin.com/
+https://hcm-jinjer.com/ （人事労務SaaS）
+https://tech-stock.com/ （ITフリーランス・転職）
+https://tracks.run/lp/ai-interview_haken/ （AI面接サービスLP）
+
+■ 06. 建築・建設・住宅・不動産
+https://www.liberohome.jp/
+https://liberohome.jp/staff
+https://n-oyanagi.com/holostruction/
+https://ce-asahi.co.jp/
+https://www.maruhiko.co.jp/
+https://www.clasishome.jp/
+https://www.10point.co.jp/
+https://adhome.co.jp/
+https://yamaguchikougyousyo.yk5288.co.jp/
+https://koganezawagumi.co.jp/
+https://takudou.com/
+https://styleport.co.jp/
+https://styleport.co.jp/roov/
+https://owners.sa-nu.com/
+https://sumai.panasonic.jp/interior/veritismagazine/
+https://www.asnova.co.jp/
+https://asmobius.co.jp/
+https://www.toa-estate.co.jp/
+https://www.l-s.jp/ （不動産・リース）
+https://www.j-toshi.com/ （建設）
+https://www.ai-koumuten.co.jp/
+https://www.tokyu-renewal.co.jp/design/ （リノベーション）
+https://www.sekisuihouse.co.jp/junopark/
+https://orange-newhouse.com/
+https://onakadenki.com/ （電気工事）
+https://www.pavageelite.ca/ （舗装工事／カナダ）
+https://ielove-cloud.jp/ （不動産業向けSaaS／WAF）
+https://tsukulink.net/ （建設業マッチング／React+Next.js）
+https://suumo.jp/ （不動産検索ポータル）
+
+■ 07. 住宅サービス（水回りコーティング）
+https://www.heartcoat.jp/aqua/
+https://popolo-net.com/coating/water/
+https://uplife.biz/service/around-water.html
+
+■ 08. 旅行・ホテル・観光
+https://www.harvestclub.com/
+https://www.jre-hotels.jp/aruku-east/
+https://www.jre-hotels.jp/aruku-east/shibuya202603.html
+https://www.newawaji-hotels.com/pr/asahina/
+https://annupurilodge.com/
+https://www.ishikawatravel.jp/en/
+https://dmccorp.co.jp/
+https://asakusa-kokono.com/ （Craft CMS）
+https://www.kahou.com/ （旅館）
+https://nodehotel.com/ （ホテル）
+https://maizuru-kanko.net/ （観光ポータル）
+https://dormy-hotels.com/information/autumn/
+https://expo2025-hyogo-fieldpavilion.jp/travelogue/
+https://cruise-kobe.com/
+https://asahicity-kanko.jp/
+https://www.wakura.or.jp/ （温泉地・推定）
+https://www.airbnb.jp/
+https://tabippo.net/ （旅行メディア）
+https://cloak.ecbo.io/ （荷物預かり／React+Next.js）
+https://play.google.com/store/apps/details?id=ee.prey.triplog&hl=en （旅行記録アプリ）
+
+■ 09. ブライダル・和装・フォトスタジオ
+https://iwai-omotesando-lp-story.crazy.co.jp/ （結婚式LP）
+https://www.oceanplace-kobe.com/ （推定）
+https://furisode.kimonoyasan.co.jp/
+https://www.e-hakama.com/
+https://photostudioamoretto.com/
+https://kojimachi-photo.jp/
+https://www.studiostory.jp/
+http://studiozero-photography.jp/
+
+■ 10. 飲食・食品・飲料
+【飲食店・カフェ】
+https://menya-bibiri.net/
+https://nishiyama-ramen.com/
+https://es-cinnamon.cafe/
+https://www.komeda.co.jp/ （Kintone+CMS）
+https://jp.marugame.com/menu/marugameshakeudon/
+https://sobahonda.com/kamiarizuki/
+https://crisp.co.jp/ （サラダ店）
+https://www.budounotane.com/ （推定）
+【食品・菓子・飲料メーカー／食品EC】
+https://fudofood.jp/
+https://shokubun.co.jp/
+http://starminatoya.co.jp/frozen/
+https://gochikurunow.com/
+https://konatospice.com/
+https://strong.koikeya.co.jp/
+https://buttersand.com/
+https://haleilo.com/ （海産物EC）
+https://sapporo-classic.com/ （WAF・EC-force）
+https://www.lotte.co.jp/
+https://www.morinaga.co.jp/ototo/shinakocp2026/
+https://cp.glico.com/giant-2026aut/
+https://tanica.jp/amazake/
+https://www.yaohiko.co.jp/isshoumochi/
+https://www.kikumasamune.co.jp/products/kaho/
+https://drinx.kirin.co.jp/
+https://ibuki-tea.com/ （EC-force）
+https://mall.ajinomoto.co.jp/ （Shopify）
+https://shop.wakasaimo.com/ （MakeShop）
+
+■ 11. 農業・水産
+https://wofa.jp/
+http://zuihoen.jp/
+https://www.kajitsudotech.co.jp/
+https://www.sun-hope.co.jp/
+https://sueyasufarm.com/
+https://www.farm-tanaka.jp/ （MakeShop）
+https://medaka.loki-life.com/ （メダカ販売／BASE）
+
+■ 12. ゲーム・エンタメ・音楽・芸能・出版
+https://fes.granbluefantasy.jp/ （Bot対策）
+https://www.gamefreak.co.jp/
+https://oshiro-robots.com/
+https://www.gran-turismo.com/jp/
+https://store.steampowered.com/app/1860370/Weapons_Simulator/
+https://nogikoi.jp/
+https://kj8-thegame.com/
+https://www.annapurna.com/
+https://musical-isotope.kamitsubaki.jp/
+https://sonicwire.com/ （音源素材ストア）
+http://avex-management.jp/
+https://noche.alphapolis.co.jp/ （出版・小説）
+https://d21.co.jp/ （出版）
+
+■ 13. Web制作・デザイン・クリエイティブ
+https://www.iegao.co.jp/
+https://goodpatch.com/
+https://mimiguri.co.jp/
+https://letter-spacing.mimiguri.co.jp/
+https://u-d-l.jp/works/
+https://web.bridge-net.jp/blog/5555/
+https://design.mahoroba.co.jp/template/
+https://shigyo-hp.com/
+https://webdesign-s.com/webdesign/04_24p6.html
+https://www.microwave-creative.co.jp/
+https://www.stylement.co.jp/
+https://dashdigital.studio/
+https://design.v-kki.co.jp/
+https://www.films53-12.com/ （映像制作／Webflow）
+https://www.webcoco.jp/
+https://www.infobahn.co.jp/
+https://leapy.jp/ （推定）
+https://www.poyl.net/ （推定）
+https://www.artstation.com/momo2022 （ポートフォリオ）
+
+■ 14. マーケティング・広告・SNS・イベント
+https://sns-agency.rc-group.co.jp/
+https://sns-sakiyomi.com/blog/agent3/
+https://nyle.co.jp/
+https://www.synergy-marketing.co.jp/
+https://event.niplanning.jp/
+
+■ 15. IT・SaaS・テクノロジー
+https://www.fit-it.co.jp/ （WAF）
+https://cas.softbank.jp/
+https://www.netforest.ad.jp/
+https://www.seraku.co.jp/
+https://www.otsuka-shokai.co.jp/
+https://www.systems.nakashima.co.jp/
+https://stores.jp/
+https://www.ec-neo.com/
+https://www.voc.ai/jp （AI SaaS）
+https://www.hacomono.jp/ （フィットネス施設向けSaaS）
+https://www.acsl.co.jp/ （ドローン）
+https://dely.jp/
+https://coach.io/
+https://reflectly.app/ （ジャーナルアプリ）
+
+■ 16. 製造・メーカー・BtoB
+https://www.sekisui.co.jp/
+https://www.shimadzu.co.jp/research_and_development/design_strategy/
+https://www.natoco.co.jp/ （塗料）
+https://ks-metal.co.jp/
+https://www.shindengen.co.jp/mitus/
+https://www.sanwa.co.jp/
+https://www.hakujuji-g.co.jp/
+https://www.kingjim.co.jp/hitotoki/sp/korijirushi/ （文具）
+https://www.zebra.co.jp/sp/mildliner_no_moto/ （文具）
+https://www.itoki.jp/ （オフィス家具）
+https://tableware.noritake.co.jp/ （食器）
+https://wena.jp/lp/square/ （ウェアラブル）
+https://www.kyoei-corp.com/ （推定）
+# 次の1件は画像への直リンクでページではないため、実績から除外しています。
+# https://www.sk-kaken.co.jp/wp/wp-content/uploads/TASAI01-base.png
+
+■ 17. 自動車
+https://www.mitsuoka-motor.com/
+https://www.buddica.jp/
+https://carfromjapan.com/ （中古車輸出）
+
+■ 18. 法律事務所・士業
+https://www.noandt.com/
+https://www.azx.co.jp/
+https://www.foresight-law.gr.jp/
+
+■ 19. 金融・投資
+https://www.wealthnavi.com/
+https://financeinjapan.com/
+
+■ 20. 美容・化粧品・ヘアサロン
+http://www.alive-hair.com/
+https://lacabhair.com/
+https://cr966.com/
+https://repittebeauty.cnctor.jp/ （美容予約／Django+React）
+https://brightage.jp/
+https://maquillage.shiseido.co.jp/
+https://mn-cosme.com/
+https://sen-n.com/
+https://brand.finetoday.com/jp/uno/
+https://www.lavons.jp/syarevons/
+https://e-maquia.jp/ （美容メディア）
+https://mysmoothskin.jp/ （美容機器）
+https://shop.el.gm-beauty.jp/
+https://www.la-viepure.com/
+https://estaa.jp/miracle/ （推定）
+https://dododododo.jp/pow/cccream-okinawa-shikuwasa/ （推定）
+
+■ 21. ファッション・アパレル・アイウェア
+https://www.uv0.jp/
+https://nzl.mizuno.com/
+https://fabric-tokyo.com/
+https://www.nikoand.jp/asian_market_2023/
+https://www.palcloset.jp/loungedress/
+https://www.jins.com/jp/today/midface/
+
+■ 22. EC・小売・生活雑貨・インテリア・リユース
+https://www.manyu-randoselu.jp/ （ランドセル）
+https://shop.orange-garden-inc.jp/
+https://shop.japanobjects.com/
+https://ginka-hamono.com/ （刃物）
+https://hanahyakka.com/ （花）
+https://moheim.com/ （インテリア）
+https://yatai.gizmodo.jp/
+https://shop.grapee.jp/
+https://otonastyle.com/
+https://store.drimo.jp/
+https://store.00301.com/
+https://family-town.jp/
+https://farina.co.jp/
+https://www.welleg.co.jp/
+https://www.qoo10.jp/shop/farcon
+https://exo.omiyaever.jp/index_c_002.html
+https://demido.jp/
+https://shop.museum-az.com/
+https://lumashop.net/
+https://mercadolivre.com.br/ （ECモール／ブラジル）
+https://www.crecla.jp/campaign/babylp001/ （ベビー用品・推定）
+https://mogus.jp/products/kumo/
+https://www.teinei.co.jp/lp/bocodeco/
+https://www.mccatalog.jp/ （推定）
+https://www.takakuureru.com/flow/shop.html （買取）
+
+■ 23. ポータル・メディア・マッチング・コミュニティ
+【マッチング・恋活】
+https://paters.jp/
+https://with.is/welcome/
+https://tapple.me/
+https://www.pairs.lv/
+https://fb.omiai-jp.com/
+https://amstokyo.tokyo/
+【メディア・ポータル】
+https://ameblo.jp/
+https://www.featuredprojects.jp/
+https://hoppydays.vercel.app/
+https://jp-startup.jp/
+https://album-tukurou.com/
+https://wellulu.com/ （ヘルスケアメディア）
+https://hojyokin-portal.jp/ （補助金）
+https://hojyokin-katsuyou.com/ （補助金）
+https://app-liv.jp/2504345/ （アプリ紹介メディア）
+https://app-liv.jp/714198/ （アプリ紹介メディア）
+https://kbc.co.jp/brand/ （放送局）
+
+■ 24. 公共・自治体・文化施設
+https://kiyose.or.jp/town/
+https://www.artscenter-akita.jp/
+
+■ 25. スポーツ・公営競技・くじ
+https://realtimeboat.com/?real=aizn55b001
+https://bo-royal.com/
+https://hot-line-boat.com/
+https://www.lotto60.com/
+https://tsukubalive-volley2022.studio.site/
+
+■ 26. Web3・NFT・ブロックチェーン
+https://www.pudgypenguins.com/ （Cloudflare）
+https://pudgypenguins.com/ （Cloudflare）
+https://treedefi.com/
+https://famousfoxes.com/
+https://www.vitawake.co.uk/ （推定）
+
+■ 27. 海外コーポレート（WordPress中心）
+http://anthobexitsolutions.com/
+https://www.intricategroup.com/
+https://www.invgear.com/
+https://www.humanava.com/
+
+■ 28. 業種未確認（コーポレート・LP・アプリ等）
+https://www.chuwa-service.co.jp/ （WAF）
+https://www.phalanx.co.jp/
+https://axxis.co.jp/
+https://realation.jp/
+https://www.suzukishouten.co.jp/
+https://www.luck-original.co.jp/
+https://wasita.co.jp/
+https://www.kingrun.co.jp/
+https://brt-inc.jp/
+https://haru-ni.net/
+https://rayfield.jp/
+https://giraffe-planning.jp/
+https://incomm.jp/
+https://moovie.farmers-s.co.jp/
+https://reynato.co.jp/
+https://newtown.tokyo/
+https://snows-winter.com/
+https://www.human.or.jp/
+https://nms-group.family/
+https://oaloaloal.studio.site/
+https://restart-live.jp/
+https://nekopi.jp/
+https://mystar-web.jp/lp/
+https://motoya-united.co.jp/
+https://miyakawa-lab.com/
+https://jaftas.jp/
+https://longleage.co.jp/
+https://www.rondomark.jp/
+https://bowcha.com/
+https://meoto.jp/
+https://humming-fields.jp/
+https://arc-pds.com/
+https://omit.co.jp/
+https://modea.co.jp/
+https://fiolab-corp.jp/
+https://to-official.jp/
+https://nakagawa415.com/
+https://www.kuryugate.com/
+https://thinc-partner.c-m.co.jp/
+https://www.rafuna.jp/
+https://749.jp/
+https://nextcolors.com/
+https://apkpure.com/the-simpler-living/com.app.gohomecook （料理アプリ）
+https://play.google.com/store/apps/details?id=com.wecslabs.klasterme&hl=en （アプリ）

@@ -23,8 +23,8 @@ export default async function PrivacyPage({ params }: Props) {
   if (!isLocale(lang)) notFound();
 
   return (
-    <Shell locale={lang} page="privacy">
-      <div className="prose">
+    <Shell locale={lang} solidHeader>
+      <div className="container prose card-pro">
         <h1>{t(privacyTitle, lang)}</h1>
         {privacySections.map((section) => (
           <section key={t(section.heading, lang)}>

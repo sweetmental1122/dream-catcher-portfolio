@@ -1,109 +1,115 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { site } from "@/content/site";
+import { useEffect, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { MarqueeLogo } from "./MarqueeLogo";
+import { Icon, type IconName } from "./Icon";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 
 type Props = {
   locale: Locale;
-  dict: Dictionary;
-  siteName: string;
-  marqueeLogo?: boolean;
+  nav: Dictionary["nav"];
+  name: string;
+  avatar: string;
 };
 
-export function SiteHeader({ locale, dict, siteName, marqueeLogo = false }: Props) {
+const ITEMS: { id: string; key: keyof Dictionary["nav"]; icon: IconName }[] = [
+  { id: "services", key: "services", icon: "layers" },
+  { id: "works", key: "works", icon: "grid" },
+  { id: "process", key: "process", icon: "flow" },
+  { id: "skills", key: "skills", icon: "code" },
+  { id: "career", key: "career", icon: "user" },
+  { id: "contact", key: "contact", icon: "mail" },
+];
+
+/**
+ * Transparent over the hero, then a floating glass bar once the page
+ * scrolls. Links are home-page anchors, written as `/{lang}#id` so they also
+ * work from the service and works pages.
+ */
+export function SiteHeader({ locale, nav, name, avatar }: Props) {
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-  const navRef = useRef<HTMLElement | null>(null);
-  const buttonRef = useRef<HTMLButtonElement | null>(null);
-
-  const links = [
-    { href: "/", label: dict.nav.home },
-    { href: "/about", label: dict.nav.about },
-    { href: "/works", label: dict.nav.works },
-    { href: "/contact", label: dict.nav.contact },
-  ];
-
-  // Navigating closes the panel. Adjusting state during render is React's
-  // documented way to reset on a changed input — an effect here would cause
-  // an extra render pass with the menu still open.
-  const [renderedPath, setRenderedPath] = useState(pathname);
-  if (renderedPath !== pathname) {
-    setRenderedPath(pathname);
-    setOpen(false);
-  }
+  const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!open) return;
-    navRef.current?.querySelector<HTMLElement>("a, button")?.focus();
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setOpen(false);
-      buttonRef.current?.focus();
-    };
-    const onPointerDown = (event: PointerEvent) => {
-      const target = event.target as Node;
-      if (navRef.current?.contains(target) || buttonRef.current?.contains(target)) return;
-      setOpen(false);
-    };
+  // Highlight the section in view (home page only — elsewhere none match).
+  useEffect(() => {
+    const sections = ITEMS.map((item) => document.getElementById(item.id)).filter(Boolean) as HTMLElement[];
+    if (!sections.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(visible.target.id);
+      },
+      { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.2, 0.5] },
+    );
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
 
-    document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown);
-    };
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", open);
   }, [open]);
 
-  const isActive = (href: string) => {
-    const full = localePath(locale, href);
-    return href === "/" ? pathname === full : pathname.startsWith(full);
-  };
+  const home = localePath(locale);
 
   return (
-    <header className="header">
-      <MarqueeLogo name={siteName} logo={site.logo} locale={locale} marquee={marqueeLogo} />
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
+      <a className="skip-link" href="#main">
+        {nav.skipToContent}
+      </a>
+      <div className="site-header__bar">
+        <Link className="brand" href={home} onClick={() => setOpen(false)}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="brand__avatar" src={avatar} alt="" width={40} height={40} />
+          <span className="brand__name">{name.replace(/_/g, " ").toUpperCase()}</span>
+        </Link>
 
-      <button
-        ref={buttonRef}
-        type="button"
-        className={`menu-toggle${open ? " is-open" : ""}`}
-        aria-expanded={open}
-        aria-controls="primary-navigation"
-        aria-label={open ? dict.nav.closeMenu : dict.nav.openMenu}
-        onClick={() => setOpen((value) => !value)}
-      >
-        <span />
-        <span />
-      </button>
+        <nav className="site-nav" aria-label={nav.primaryNav}>
+          <ul>
+            {ITEMS.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`${home}#${item.id}`}
+                  className={active === item.id ? "is-active" : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  <Icon name={item.icon} size={15} />
+                  <span>{nav[item.key]}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-      <nav
-        ref={navRef}
-        id="primary-navigation"
-        className={`nav${open ? " is-open" : ""}`}
-        aria-label={dict.nav.primaryNav}
-        inert={!open}
-      >
-        {links.map((link) =>
-          isActive(link.href) ? (
-            <span key={link.href} className="is-active" aria-current="page">
-              {link.label}
-            </span>
-          ) : (
-            <Link key={link.href} href={localePath(locale, link.href)}>
-              {link.label}
-            </Link>
-          ),
-        )}
-        <ThemeToggle toLightLabel={dict.nav.toLight} toDarkLabel={dict.nav.toDark} />
-      </nav>
+        <div className="site-header__tools">
+          <LanguageSwitcher locale={locale} label={nav.language} />
+          <ThemeToggle toLightLabel={nav.toLight} toDarkLabel={nav.toDark} />
+          <a className="status-pill" href={`${home}#contact`}>
+            <span className="status-pill__dot" aria-hidden="true" />
+            {nav.status}
+          </a>
+          <button
+            type="button"
+            className="menu-button"
+            aria-expanded={open}
+            aria-label={open ? nav.closeMenu : nav.openMenu}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <Icon name={open ? "close" : "menu"} size={20} />
+          </button>
+        </div>
+      </div>
     </header>
   );
 }
