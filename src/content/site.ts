@@ -11,7 +11,7 @@ export const site: SiteConfig = {
   jobTitle: "Full-Stack Engineer",
   email: "zibojurotoj98@gmail.com",
   // The live site. Drives canonical URLs, hreflang, OGP and the sitemap.
-  url: "https://dream-catcher777.netlify.app",
+  url: "https://dream-catcher.senior.workers.dev",
   ogImage: "/images/ogp.svg",
 
   /**
